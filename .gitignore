@@ -25,3 +25,6 @@
 
 # Addressables
 /[Aa]ssets/StreamingAssets/aa*
+
+# Visual Studio Code
+.vscode/

@@ -3,13 +3,35 @@ using UnityEngine.InputSystem;
 
 public class BushInteract : MonoBehaviour
 {
-    bool playerNearby = false;
+    private bool playerNearby = false;
+
+    [SerializeField] private GameObject interactText;
+    [SerializeField] private HealthBarController healthBar;
+    [SerializeField] private float healthRestored = 20f;
+
+    void Start()
+    {
+        if (interactText != null)
+            interactText.SetActive(false);
+    }
 
     void Update()
     {
-        if (playerNearby && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (playerNearby)
         {
-            Destroy(gameObject);
+            if (interactText != null)
+                interactText.SetActive(true);
+
+            if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                if (healthBar != null)
+                    healthBar.AddHealth(healthRestored);
+
+                if (interactText != null)
+                    interactText.SetActive(false);
+
+                Destroy(gameObject);
+            }
         }
     }
 
@@ -18,6 +40,9 @@ public class BushInteract : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerNearby = true;
+
+            if (interactText != null)
+                interactText.SetActive(true);
         }
     }
 
@@ -26,6 +51,9 @@ public class BushInteract : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerNearby = false;
+
+            if (interactText != null)
+                interactText.SetActive(false);
         }
     }
 }

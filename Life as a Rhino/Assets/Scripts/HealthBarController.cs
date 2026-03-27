@@ -8,12 +8,13 @@ public class HealthBarController : MonoBehaviour
     [SerializeField] private Image fillImage;
 
     [SerializeField] private float maxHealth = 100f;
+    [SerializeField] private float startingHealth = 50f;
 
     private float currentHealth;
 
     private void Start()
     {
-        currentHealth = maxHealth;
+        currentHealth = startingHealth;
 
         if (healthSlider != null)
         {

@@ -32,6 +32,13 @@ public class EnergyBarController : MonoBehaviour
         UpdateColor();
     }
 
+    public void SetEnergyToMax()
+    {
+        currentEnergy = maxEnergy;
+        energySlider.value = currentEnergy;
+        UpdateColor();
+    }
+
     private void UpdateColor()
     {
         float percent = currentEnergy / maxEnergy;

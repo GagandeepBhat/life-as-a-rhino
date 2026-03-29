@@ -344,7 +344,7 @@ namespace UnityStandardAssets.ImageEffects
             if (lensFlareVignetteMask)
             {
                 screenBlend.SetTexture ("_ColorBuffer", lensFlareVignetteMask);
-                to.MarkRestoreExpected(); // using blending, RT restore expected
+                //to.MarkRestoreExpected(); // using blending, RT restore expected
                 Graphics.Blit (from == to ? null : from, to, screenBlend, from == to ? 7 : 3);
             }
             else if (from != to)

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class HealthBarController : MonoBehaviour
 {
@@ -9,6 +10,12 @@ public class HealthBarController : MonoBehaviour
 
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float startingHealth = 50f;
+
+    [SerializeField] private CameraShake cameraShake;
+    [SerializeField] private float damagePerHit = 10f;
+
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip hitSound;
 
     private float currentHealth;
 
@@ -55,4 +62,33 @@ public class HealthBarController : MonoBehaviour
         float percent = currentHealth / maxHealth;
         fillImage.color = Color.Lerp(Color.red, Color.green, percent);
     }
+
+    // for testing only. update to be implemented with weapons later
+    private void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+        {
+            RemoveHealth(damagePerHit);
+
+            if (cameraShake != null)
+                cameraShake.Shake();
+
+            if (audioSource != null && hitSound != null)
+            audioSource.PlayOneShot(hitSound);
+        }
+
+
+    }
+
+    public void TakeDamage(float amount)
+    {
+        RemoveHealth(amount);
+
+        if (cameraShake != null)
+            cameraShake.Shake();
+
+        if (audioSource != null && hitSound != null)
+            audioSource.PlayOneShot(hitSound);
+    }
 }
+

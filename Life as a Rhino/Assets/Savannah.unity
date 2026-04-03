@@ -678,8 +678,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 157625468}
-  - component: {fileID: 157625469}
   - component: {fileID: 157625470}
+  - component: {fileID: 157625471}
   m_Layer: 0
   m_Name: Camera Offset
   m_TagString: Untagged
@@ -700,23 +700,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2101559790}
+  - {fileID: 1115649100}
   m_Father: {fileID: 6856036}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &157625469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 157625467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fa0a38e24a534b4a83b51ebf1c33335, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
-  duration: 0.2
-  magnitude: 0.15
 --- !u!82 &157625470
 AudioSource:
   m_ObjectHideFlags: 0
@@ -814,6 +800,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &157625471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 157625467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b09cb4de7e8b2a4fb3ec2a333d609a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathTilt
+  dead: 0
+  speed: 60
+  maxAngle: 60
+  redOverlay: {fileID: 0}
+  gameOverText: {fileID: 0}
 --- !u!1 &182752961 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9154492799816658475, guid: 308ef37a2fe79eb47afcfe3b6c73c2fc, type: 3}
@@ -2826,6 +2829,54 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 182752967}
   m_SourcePrefab: {fileID: 100100000, guid: 308ef37a2fe79eb47afcfe3b6c73c2fc, type: 3}
+--- !u!1 &1115649099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1115649100}
+  - component: {fileID: 1115649101}
+  m_Layer: 0
+  m_Name: Shake Pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1115649100
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115649099}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2101559790}
+  m_Father: {fileID: 157625468}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1115649101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115649099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa0a38e24a534b4a83b51ebf1c33335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+  duration: 0.2
+  positionMagnitude: 0.05
+  rotationMagnitude: 2
 --- !u!4 &1183360310 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 445910, guid: c63ea781a273235439e583799176c846, type: 3}
@@ -3010,7 +3061,7 @@ MonoBehaviour:
   fillImage: {fileID: 1611565829}
   maxHealth: 100
   startingHealth: 50
-  cameraShake: {fileID: 157625469}
+  cameraShake: {fileID: 1115649101}
   damagePerHit: 10
   audioSource: {fileID: 157625470}
   hitSound: {fileID: 8300000, guid: 794be7c4bd9e64c9bbb9776937807a9e, type: 3}
@@ -3070,6 +3121,7 @@ MonoBehaviour:
   locomotionToDisable:
   - {fileID: 1092223321}
   - {fileID: 138298957}
+  deathTilt: {fileID: 157625471}
 --- !u!65 &1258470043
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3673,6 +3725,7 @@ MonoBehaviour:
   locomotionToDisable:
   - {fileID: 1092223321}
   - {fileID: 138298957}
+  deathTilt: {fileID: 157625471}
 --- !u!1001 &1580106755
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4203,6 +4256,7 @@ MonoBehaviour:
   locomotionToDisable:
   - {fileID: 1092223321}
   - {fileID: 138298957}
+  deathTilt: {fileID: 157625471}
 --- !u!1 &1688370666
 GameObject:
   m_ObjectHideFlags: 0
@@ -4474,6 +4528,7 @@ MonoBehaviour:
   locomotionToDisable:
   - {fileID: 1092223321}
   - {fileID: 138298957}
+  deathTilt: {fileID: 157625471}
 --- !u!1 &1718275279
 GameObject:
   m_ObjectHideFlags: 0
@@ -4608,6 +4663,7 @@ MonoBehaviour:
   locomotionToDisable:
   - {fileID: 1092223321}
   - {fileID: 138298957}
+  deathTilt: {fileID: 157625471}
 --- !u!1 &1797981251
 GameObject:
   m_ObjectHideFlags: 0
@@ -5540,13 +5596,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2101559789}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 25836907}
-  m_Father: {fileID: 157625468}
+  m_Father: {fileID: 1115649100}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2101559791
 MonoBehaviour:

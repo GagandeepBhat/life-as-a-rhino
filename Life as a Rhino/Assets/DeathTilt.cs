@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Reflection;
 
 public class DeathTilt : MonoBehaviour
 {
@@ -10,26 +9,34 @@ public class DeathTilt : MonoBehaviour
     public float maxAngle = 60f;
 
     private float angle = 0f;
+    private Quaternion startRotation;
 
     public Image redOverlay;
     public TMP_Text gameOverText;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        redOverlay.enabled = false;
-        gameOverText.enabled = false;
+        startRotation = transform.localRotation;
+
+        if (redOverlay != null)
+            redOverlay.enabled = false;
+
+        if (gameOverText != null)
+            gameOverText.enabled = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (dead && angle < maxAngle)
         {
-            redOverlay.enabled = true;
-            gameOverText.enabled = true;
+            if (redOverlay != null)
+                redOverlay.enabled = true;
+
+            if (gameOverText != null)
+                gameOverText.enabled = true;
+
             float turn = speed * Time.deltaTime;
-            transform.Rotate(0f,0f,turn);
+            transform.Rotate(0f, 0f, turn);
             angle += turn;
         }
     }
@@ -37,5 +44,18 @@ public class DeathTilt : MonoBehaviour
     public void Die()
     {
         dead = true;
+    }
+
+    public void ResetTilt()
+    {
+        dead = false;
+        angle = 0f;
+        transform.localRotation = startRotation;
+
+        if (redOverlay != null)
+            redOverlay.enabled = false;
+
+        if (gameOverText != null)
+            gameOverText.enabled = false;
     }
 }

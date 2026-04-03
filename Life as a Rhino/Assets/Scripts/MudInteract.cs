@@ -21,6 +21,8 @@ public class MudInteract : MonoBehaviour
 
     [SerializeField] private Behaviour[] locomotionToDisable;
 
+    [SerializeField] private DeathTilt deathTilt;
+
     void Start()
     {
         if (interactText != null)
@@ -36,6 +38,9 @@ public class MudInteract : MonoBehaviour
             c.a = 0f;
             blackScreenImage.color = c;
         }
+
+        if (deathTilt != null)
+            deathTilt.ResetTilt();
     }
 
     void Update()
@@ -80,6 +85,9 @@ public class MudInteract : MonoBehaviour
         if (energyBar != null)
             energyBar.SetEnergyToMax();
 
+        if (deathTilt != null)
+            deathTilt.Die();
+
         yield return new WaitForSeconds(sleepDuration);
 
         if (sleepText != null)
@@ -91,6 +99,9 @@ public class MudInteract : MonoBehaviour
             c.a = 0f;
             blackScreenImage.color = c;
         }
+
+        if (deathTilt != null)
+            deathTilt.ResetTilt();
 
         foreach (var loco in locomotionToDisable)
         {

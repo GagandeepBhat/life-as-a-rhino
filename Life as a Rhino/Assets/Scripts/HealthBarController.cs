@@ -66,7 +66,7 @@ public class HealthBarController : MonoBehaviour
     // for testing only. update to be implemented with weapons later
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.oKey.wasPressedThisFrame)
         {
             RemoveHealth(damagePerHit);
 

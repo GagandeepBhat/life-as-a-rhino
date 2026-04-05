@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 217b371aae1124dd990c65677bea3cac
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 289244
+  packageName: Simple Bear Trap
+  packageVersion: 1.0.2
+  assetPath: Assets/Simple Bear Trap/Animations/Bear Trap.controller
+  uploadId: 684206

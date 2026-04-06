@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: ec46d2188d4b8774e847e75f1e12a8db, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -1175,8 +1175,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTilt
   dead: 0
+  sleeping: 0
   speed: 60
   maxAngle: 60
+  sleepMaxAngle: 25
   redOverlay: {fileID: 0}
   gameOverText: {fileID: 0}
 --- !u!1 &182752961 stripped
@@ -1311,8 +1313,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.2886183
-  m_Center: {x: 0.05979377, y: 1.0510807, z: 0.11317235}
+  m_Radius: 2.1757157
+  m_Center: {x: 0.05979371, y: 1.0510807, z: -0.27824426}
 --- !u!4 &270021536 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 445910, guid: c63ea781a273235439e583799176c846, type: 3}
@@ -1654,8 +1656,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2166,8 +2168,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   dead: 0
+  sleeping: 0
   speed: 60
   maxAngle: 60
+  sleepMaxAngle: 25
   redOverlay: {fileID: 915541863}
   gameOverText: {fileID: 370167529}
 --- !u!4 &487229371
@@ -2252,8 +2256,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2394,8 +2398,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2623,8 +2627,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.2886183
-  m_Center: {x: 0.05979377, y: 1.0510807, z: 0.11317235}
+  m_Radius: 1.6124649
+  m_Center: {x: 0.05979371, y: 1.0510807, z: -0.21067429}
 --- !u!1 &731595707
 GameObject:
   m_ObjectHideFlags: 0
@@ -3651,6 +3655,7 @@ MonoBehaviour:
   damagePerHit: 10
   audioSource: {fileID: 157625470}
   hitSound: {fileID: 8300000, guid: 794be7c4bd9e64c9bbb9776937807a9e, type: 3}
+  deathTilt: {fileID: 0}
 --- !u!1001 &1258051840
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3842,7 +3847,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1258470040}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &1258567742
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4351,7 +4356,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1553574817}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &1553574822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4789,8 +4794,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.2886183
-  m_Center: {x: 0.05979377, y: 1.0510807, z: 0.11317235}
+  m_Radius: 2.167351
+  m_Center: {x: -0.15599275, y: 1.0510807, z: 0.051801443}
 --- !u!1 &1633633957
 GameObject:
   m_ObjectHideFlags: 0
@@ -4939,7 +4944,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1688301347}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &1688301352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5028,8 +5033,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5211,7 +5216,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1707127122}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &1707127127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5346,7 +5351,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1718275279}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &1718275284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5487,6 +5492,7 @@ MonoBehaviour:
   fillImage: {fileID: 1048325828}
   maxEnergy: 100
   durationSeconds: 120
+  deathTilt: {fileID: 487229370}
 --- !u!114 &1797981254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6241,8 +6247,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

@@ -3,12 +3,13 @@ using UnityEngine.AI;
 
 public class PoacherAI : MonoBehaviour
 {
-    public Transform rhino;
+    private Transform rhino;
     private NavMeshAgent navMeshAgent;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        rhino = GameObject.FindWithTag("Player").transform;
         navMeshAgent = GetComponent<NavMeshAgent>();
     }
 

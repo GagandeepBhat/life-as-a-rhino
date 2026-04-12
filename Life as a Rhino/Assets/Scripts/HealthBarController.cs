@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 
 public class HealthBarController : MonoBehaviour
 {
-
     [SerializeField] private Slider healthSlider;
     [SerializeField] private Image fillImage;
 
@@ -17,11 +16,14 @@ public class HealthBarController : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip hitSound;
 
+    [SerializeField] private DeathTilt deathTilt;
+
     private float currentHealth;
+    private bool isDead = false;
 
     private void Start()
     {
-        currentHealth = startingHealth;
+        currentHealth = Mathf.Clamp(startingHealth, 0f, maxHealth);
 
         if (healthSlider != null)
         {
@@ -35,6 +37,9 @@ public class HealthBarController : MonoBehaviour
 
     public void AddHealth(float amount)
     {
+        if (isDead)
+            return;
+
         currentHealth += amount;
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
 
@@ -46,6 +51,9 @@ public class HealthBarController : MonoBehaviour
 
     public void RemoveHealth(float amount)
     {
+        if (isDead)
+            return;
+
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
 
@@ -53,35 +61,18 @@ public class HealthBarController : MonoBehaviour
             healthSlider.value = currentHealth;
 
         UpdateColor();
-    }
 
-    private void UpdateColor()
-    {
-        if (fillImage == null) return;
-
-        float percent = currentHealth / maxHealth;
-        fillImage.color = Color.Lerp(Color.red, Color.green, percent);
-    }
-
-    // for testing only. update to be implemented with weapons later
-    private void Update()
-    {
-        if (Keyboard.current != null && Keyboard.current.oKey.wasPressedThisFrame)
+        if (currentHealth <= 0f)
         {
-            RemoveHealth(damagePerHit);
-
-            if (cameraShake != null)
-                cameraShake.Shake();
-
-            if (audioSource != null && hitSound != null)
-            audioSource.PlayOneShot(hitSound);
+            TriggerDeath();
         }
-
-
     }
 
     public void TakeDamage(float amount)
     {
+        if (isDead)
+            return;
+
         RemoveHealth(amount);
 
         if (cameraShake != null)
@@ -90,5 +81,39 @@ public class HealthBarController : MonoBehaviour
         if (audioSource != null && hitSound != null)
             audioSource.PlayOneShot(hitSound);
     }
-}
 
+    private void TriggerDeath()
+    {
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        if (deathTilt != null)
+        {
+            deathTilt.Die();
+        }
+        else
+        {
+            Debug.LogWarning("HealthBarController: DeathTilt reference is missing.");
+        }
+    }
+
+    private void UpdateColor()
+    {
+        if (fillImage == null)
+            return;
+
+        float percent = currentHealth / maxHealth;
+        fillImage.color = Color.Lerp(Color.red, Color.green, percent);
+    }
+
+    // testing only
+    private void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.oKey.wasPressedThisFrame)
+        {
+            TakeDamage(damagePerHit);
+        }
+    }
+}

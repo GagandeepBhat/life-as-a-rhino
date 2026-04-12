@@ -23,7 +23,19 @@ public class MudInteract : MonoBehaviour
 
     [SerializeField] private DeathTilt deathTilt;
 
-    void Start()
+    private void OnEnable()
+    {
+        if (leftTriggerAction != null && leftTriggerAction.action != null)
+            leftTriggerAction.action.Enable();
+    }
+
+    private void OnDisable()
+    {
+        if (leftTriggerAction != null && leftTriggerAction.action != null)
+            leftTriggerAction.action.Disable();
+    }
+
+    private void Start()
     {
         if (interactText != null)
             interactText.gameObject.SetActive(false);
@@ -43,7 +55,7 @@ public class MudInteract : MonoBehaviour
             deathTilt.ResetTilt();
     }
 
-    void Update()
+    private void Update()
     {
         if (!playerNearby || isUsingMud)
             return;
@@ -59,17 +71,29 @@ public class MudInteract : MonoBehaviour
         }
     }
 
-    IEnumerator UseMudRoutine()
+    private IEnumerator UseMudRoutine()
     {
         isUsingMud = true;
 
         if (interactText != null)
             interactText.gameObject.SetActive(false);
 
-        foreach (var loco in locomotionToDisable)
+        if (sleepText != null)
+            sleepText.gameObject.SetActive(true);
+
+        if (energyBar != null)
+            energyBar.PauseDrain();
+
+        if (deathTilt != null)
+            deathTilt.StartSleepTilt();
+
+        if (locomotionToDisable != null)
         {
-            if (loco != null)
-                loco.enabled = false;
+            foreach (Behaviour locomotion in locomotionToDisable)
+            {
+                if (locomotion != null)
+                    locomotion.enabled = false;
+            }
         }
 
         if (blackScreenImage != null)
@@ -79,19 +103,13 @@ public class MudInteract : MonoBehaviour
             blackScreenImage.color = c;
         }
 
-        if (sleepText != null)
-            sleepText.gameObject.SetActive(true);
-
-        if (energyBar != null)
-            energyBar.SetEnergyToMax();
-
-        if (deathTilt != null)
-            deathTilt.Die();
-
         yield return new WaitForSeconds(sleepDuration);
 
-        if (sleepText != null)
-            sleepText.gameObject.SetActive(false);
+        if (energyBar != null)
+        {
+            energyBar.SetEnergyToMax();
+            energyBar.ResumeDrain();
+        }
 
         if (blackScreenImage != null)
         {
@@ -100,33 +118,36 @@ public class MudInteract : MonoBehaviour
             blackScreenImage.color = c;
         }
 
+        if (sleepText != null)
+            sleepText.gameObject.SetActive(false);
+
         if (deathTilt != null)
             deathTilt.ResetTilt();
 
-        foreach (var loco in locomotionToDisable)
+        if (locomotionToDisable != null)
         {
-            if (loco != null)
-                loco.enabled = true;
+            foreach (Behaviour locomotion in locomotionToDisable)
+            {
+                if (locomotion != null)
+                    locomotion.enabled = true;
+            }
         }
 
         isUsingMud = false;
-
-        if (playerNearby && interactText != null)
-            interactText.gameObject.SetActive(true);
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             playerNearby = true;
 
-            if (!isUsingMud && interactText != null)
+            if (interactText != null && !isUsingMud)
                 interactText.gameObject.SetActive(true);
         }
     }
 
-    void OnTriggerExit(Collider other)
+    private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
         {

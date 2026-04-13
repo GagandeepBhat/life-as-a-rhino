@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class HealthBarController : MonoBehaviour
 {
@@ -75,11 +76,17 @@ public class HealthBarController : MonoBehaviour
 
         RemoveHealth(amount);
 
-        if (cameraShake != null)
-            cameraShake.Shake();
+        if (currentHealth <= 0f){
+            TriggerDeath();
+        }
 
-        if (audioSource != null && hitSound != null)
-            audioSource.PlayOneShot(hitSound);
+        else{
+            if (cameraShake != null)
+                cameraShake.Shake();
+
+            if (audioSource != null && hitSound != null)
+                audioSource.PlayOneShot(hitSound);
+        }
     }
 
     private void TriggerDeath()

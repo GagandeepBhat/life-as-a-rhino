@@ -258,7 +258,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -782,7 +782,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c06ee835bfbcfdc4eaea36bd8fbb9bc7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  rhino: {fileID: 6856036}
 --- !u!1 &138298955
 GameObject:
   m_ObjectHideFlags: 0
@@ -1007,8 +1006,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTilt
   dead: 0
+  sleeping: 0
   speed: 60
   maxAngle: 60
+  sleepMaxAngle: 25
   redOverlay: {fileID: 0}
   gameOverText: {fileID: 0}
 --- !u!1 &182752961 stripped
@@ -1941,8 +1942,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   dead: 0
+  sleeping: 0
   speed: 60
   maxAngle: 60
+  sleepMaxAngle: 25
   redOverlay: {fileID: 915541863}
   gameOverText: {fileID: 370167529}
 --- !u!4 &487229371
@@ -3345,6 +3348,7 @@ MonoBehaviour:
   damagePerHit: 10
   audioSource: {fileID: 157625470}
   hitSound: {fileID: 8300000, guid: 794be7c4bd9e64c9bbb9776937807a9e, type: 3}
+  deathTilt: {fileID: 0}
 --- !u!1 &1258470040
 GameObject:
   m_ObjectHideFlags: 0
@@ -3767,8 +3771,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 0.95094335, g: 0.84177345, b: 0.6746315, a: 1}
+  m_Intensity: 1.05
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -5063,6 +5067,7 @@ MonoBehaviour:
   fillImage: {fileID: 1048325828}
   maxEnergy: 100
   durationSeconds: 120
+  deathTilt: {fileID: 0}
 --- !u!114 &1797981254
 MonoBehaviour:
   m_ObjectHideFlags: 0

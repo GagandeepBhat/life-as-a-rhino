@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class RhinoHitbox : MonoBehaviour
 {
+    private HealthBarController healthBar;
+
     private DeathTilt deathTilt;
 
     void Start()
@@ -14,9 +16,9 @@ public class RhinoHitbox : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Weapon"))
         {
-            if (deathTilt != null)
+            if (healthBar != null)
             {
-                deathTilt.Die();
+                healthBar.TakeDamage(10f);
             }
         }
     }

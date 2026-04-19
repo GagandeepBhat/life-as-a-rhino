@@ -115,3 +115,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BushInteract
   interactText: {fileID: 0}
+  leftTriggerAction: {fileID: 0}
+  healthBar: {fileID: 0}
+  healthIncreaseAmount: 20
+  fadeDuration: 1
+  eatParticles: {fileID: 7264580445798215151, guid: d6f0f7bbf7dad4dbb9e646d03d497be2, type: 3}
+  particleOffset: {x: 0, y: 1, z: 0}
+  shakeDuration: 2
+  shakeStrength: 0.12

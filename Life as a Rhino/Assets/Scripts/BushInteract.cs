@@ -7,15 +7,21 @@ public class BushInteract : MonoBehaviour
 {
     private bool playerNearby = false;
     private bool hasBeenEaten = false;
+    private Transform playerTransform;
 
     [SerializeField] private TextMeshProUGUI interactText;
     [SerializeField] private InputActionReference leftTriggerAction;
     [SerializeField] private HealthBarController healthBar;
     [SerializeField] private float healthIncreaseAmount = 20f;
     [SerializeField] private float fadeDuration = 1f;
+    [SerializeField] private ParticleSystem eatParticles;
+    [SerializeField] private Vector3 particleOffset = new Vector3(0f, 1f, 0.75f);
+    [SerializeField] private float shakeDuration = 0.2f;
+    [SerializeField] private float shakeStrength = 0.12f;
 
     private Renderer[] bushRenderers;
     private Collider[] bushColliders;
+    private Vector3 originalLocalPosition;
 
     void Start()
     {
@@ -24,6 +30,7 @@ public class BushInteract : MonoBehaviour
 
         bushRenderers = GetComponentsInChildren<Renderer>();
         bushColliders = GetComponentsInChildren<Collider>();
+        originalLocalPosition = transform.localPosition;
     }
 
     void Update()
@@ -51,6 +58,9 @@ public class BushInteract : MonoBehaviour
 
         if (healthBar != null)
             healthBar.AddHealth(healthIncreaseAmount);
+
+        PlayEatParticles();
+        StartCoroutine(ShakeBush());
 
         foreach (Collider col in bushColliders)
         {
@@ -101,11 +111,57 @@ public class BushInteract : MonoBehaviour
         Destroy(gameObject);
     }
 
+    IEnumerator ShakeBush()
+    {
+        float elapsed = 0f;
+
+        while (elapsed < shakeDuration)
+        {
+            Vector2 shakeOffset = Random.insideUnitCircle * shakeStrength;
+            transform.localPosition = originalLocalPosition + new Vector3(shakeOffset.x, 0f, shakeOffset.y);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        transform.localPosition = originalLocalPosition;
+    }
+
+    void PlayEatParticles()
+    {
+        if (eatParticles == null)
+            return;
+
+        Vector3 spawnPosition = transform.position + particleOffset;
+        Quaternion spawnRotation = eatParticles.transform.rotation;
+
+        if (playerTransform != null)
+        {
+            spawnPosition = playerTransform.position + playerTransform.TransformDirection(particleOffset);
+
+            Vector3 flatForward = playerTransform.forward;
+            flatForward.y = 0f;
+            if (flatForward.sqrMagnitude > 0.001f)
+            {
+                spawnRotation = Quaternion.LookRotation(flatForward.normalized);
+            }
+        }
+
+        ParticleSystem spawnedParticles = Instantiate(
+            eatParticles,
+            spawnPosition,
+            spawnRotation);
+
+        spawnedParticles.Play();
+        Destroy(spawnedParticles.gameObject, spawnedParticles.main.duration + spawnedParticles.main.startLifetime.constantMax);
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             playerNearby = true;
+            playerTransform = other.transform;
 
             if (interactText != null)
                 interactText.gameObject.SetActive(true);
@@ -117,6 +173,8 @@ public class BushInteract : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerNearby = false;
+            if (playerTransform == other.transform)
+                playerTransform = null;
 
             if (interactText != null)
                 interactText.gameObject.SetActive(false);

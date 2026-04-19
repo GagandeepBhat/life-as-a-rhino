@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.AI;
-using System.Collections;
 
 public class PoacherAI : MonoBehaviour
 {
@@ -36,24 +35,29 @@ public class PoacherAI : MonoBehaviour
     {
         if (rhino == null)
             return;
+
         if (Time.time >= nextUpdateTime)
         {
             float distanceToRhino = Vector3.Distance(transform.position, rhino.position);
-            if (distanceToRhino <= stoppingDistance){
+            if (distanceToRhino <= stoppingDistance)
+            {
                 navMeshAgent.isStopped = true;
                 navMeshAgent.ResetPath();
-                if (Time.time >= nextAttackTime && healthBar != null){
+
+                if (Time.time >= nextAttackTime && healthBar != null)
+                {
                     transform.LookAt(rhino);
                     healthBar.TakeDamage(damage);
                     nextAttackTime = Time.time + attackRate;
                 }
             }
-            else{
+            else
+            {
                 navMeshAgent.isStopped = false;
                 navMeshAgent.SetDestination(rhino.position);
             }
+
             nextUpdateTime = Time.time + updateRate;
-            
         }
     }
 }

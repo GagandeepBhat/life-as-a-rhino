@@ -69,7 +69,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   updateRate: 0.2
-  stoppingDistance: 4
+  stoppingDistance: 2
+  animator: {fileID: 1504947270814433404}
+  speedParameter: Speed
+  attackParameter: IsAttacking
   delayBeforeDeath: 0.4
   attackRate: 1
   damage: 10
@@ -138,6 +141,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8eff4bf2487d945918f32b0df5bf4e4e, type: 3}
+--- !u!95 &1504947270814433404 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 8eff4bf2487d945918f32b0df5bf4e4e, type: 3}
+  m_PrefabInstance: {fileID: 5010307603622149613}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4756515086974802438 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8eff4bf2487d945918f32b0df5bf4e4e, type: 3}

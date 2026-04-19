@@ -7,6 +7,9 @@ public class PoacherAI : MonoBehaviour
     private NavMeshAgent navMeshAgent;
     [SerializeField] private float updateRate = 0.2f;
     [SerializeField] private float stoppingDistance = 4f;
+    [SerializeField] private Animator animator;
+    [SerializeField] private string speedParameter = "Speed";
+    [SerializeField] private string attackParameter = "IsAttacking";
     private float nextUpdateTime;
     public float delayBeforeDeath = 0.4f;
 
@@ -28,18 +31,28 @@ public class PoacherAI : MonoBehaviour
         healthBar = FindObjectOfType<HealthBarController>();
         navMeshAgent = GetComponent<NavMeshAgent>();
         navMeshAgent.stoppingDistance = stoppingDistance;
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
         if (rhino == null)
+        {
+            UpdateAnimator(0f, false);
             return;
+        }
+
+        float distanceToRhino = Vector3.Distance(transform.position, rhino.position);
+        bool isAttacking = distanceToRhino <= stoppingDistance;
 
         if (Time.time >= nextUpdateTime)
         {
-            float distanceToRhino = Vector3.Distance(transform.position, rhino.position);
-            if (distanceToRhino <= stoppingDistance)
+            if (isAttacking)
             {
                 navMeshAgent.isStopped = true;
                 navMeshAgent.ResetPath();
@@ -59,5 +72,25 @@ public class PoacherAI : MonoBehaviour
 
             nextUpdateTime = Time.time + updateRate;
         }
+
+        float normalizedSpeed = 0f;
+
+        if (!isAttacking && navMeshAgent.speed > 0f)
+        {
+            normalizedSpeed = navMeshAgent.desiredVelocity.magnitude / navMeshAgent.speed;
+        }
+
+        UpdateAnimator(normalizedSpeed, isAttacking);
+    }
+
+    private void UpdateAnimator(float speed, bool isAttacking)
+    {
+        if (animator == null)
+        {
+            return;
+        }
+
+        animator.SetFloat(speedParameter, speed);
+        animator.SetBool(attackParameter, isAttacking);
     }
 }
